@@ -9,6 +9,11 @@ import { ProductDetailComponent } from './products/product-detail/product-detail
 
 export const routes: Routes = [
   {
+    path: '',
+    redirectTo: 'home',
+    pathMatch: 'full'
+  },
+  {
     path: 'home',
     component: HomeComponent
   },
