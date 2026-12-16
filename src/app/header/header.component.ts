@@ -26,8 +26,4 @@ export class HeaderComponent {
   protected readonly LOGIN_ROUTE = LOGIN_ROUTE;
   protected readonly CART_ROUTE = CART_ROUTE;
 
-  changeCategory(category: Category){
-    this.pieService.clearSelectedPie();
-    this.pieService.setSelectedCategory(category);
-  }
 }
