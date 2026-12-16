@@ -1,6 +1,9 @@
 import { CurrencyPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { Router } from '@angular/router';
+import { DETAIL_ROUTE, PRODUCTS_ROUTE } from 'src/app/app.routes';
 import { Pie } from 'src/app/models/pie';
+import { PieService } from 'src/app/services/pie.service';
 import { CartButtonComponent } from "src/app/shared-ui/cart-button/cart-button.component";
 
 @Component({
@@ -12,4 +15,11 @@ import { CartButtonComponent } from "src/app/shared-ui/cart-button/cart-button.c
 })
 export class CardComponent {
   readonly pie = input.required<Pie>();
+  pieService = inject(PieService);
+  router = inject(Router);
+
+  selectPie(pieId: string) {
+    this.pieService.setSelectedPie(pieId);
+    this.router.navigate([PRODUCTS_ROUTE, DETAIL_ROUTE]);
+  }
 }
