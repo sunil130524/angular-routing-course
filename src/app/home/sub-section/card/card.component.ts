@@ -19,7 +19,9 @@ export class CardComponent {
   router = inject(Router);
 
   selectPie(pieId: string) {
-    this.pieService.setSelectedPie(pieId);
-    this.router.navigate([PRODUCTS_ROUTE, 'All Pies', DETAIL_ROUTE]);
+    this.router.navigate([PRODUCTS_ROUTE, 'All Pies', DETAIL_ROUTE], {
+      queryParams: { pieId },
+      queryParamsHandling: 'replace'
+    });
   }
 }

@@ -21,10 +21,6 @@ export class AllProductsComponent {
 
   protected readonly DETAIL_ROUTE = DETAIL_ROUTE;
 
-  selectPie(id: string){
-    this.pieService.setSelectedPie(id);
-  }
-
   categoryEffect = effect(() => {
     this.pieService.setSelectedCategory(this.categoryId());
   });

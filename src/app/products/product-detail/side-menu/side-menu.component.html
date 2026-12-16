@@ -6,7 +6,10 @@
     @for (pie of pies; track pie.id) {
       <button
         class="image-button"
-        (click)="selectPie(pie.id)"
+        [routerLink]="[]"
+        [queryParams]="{ pieId: pie.id}"
+        queryParamsHandling="replace"
+
         >
         <img
           [src]="pie.thumb"
